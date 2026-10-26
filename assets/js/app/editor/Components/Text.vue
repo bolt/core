@@ -11,8 +11,8 @@
             :disabled="disabled"
             :required="required"
             :readonly="readonly"
-            :data-errormessage="errormessage"
-            :pattern="pattern"
+            :data-errormessage="optionalAttribute(errormessage)"
+            :pattern="optionalAttribute(pattern)"
             :placeholder="placeholder"
             :autofocus="autofocus == true"
         />
@@ -21,6 +21,7 @@
 
 <script>
 import field from '../mixins/value';
+import { optionalAttribute } from '../utils/attributes';
 import { eventBus } from '../../eventBus';
 
 export default {
@@ -67,6 +68,7 @@ export default {
         eventBus.off('generate-from-title', this.setGenerate);
     },
     methods: {
+        optionalAttribute,
         setGenerate(active) {
             this.generate = active;
         },
