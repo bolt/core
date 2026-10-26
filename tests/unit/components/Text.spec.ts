@@ -144,4 +144,12 @@ describe('EditorText', () => {
     // payloads, as on refactor/vue3-composition-api. Today it broadcasts a
     // bare boolean, so every Text field on the page drives every Slug field.
     it.todo('only regenerates the slug it is scoped to');
+
+    it('omits the error message and pattern when they are false', () => {
+        const wrapper = mount(Text, { propsData: { ...defaultProps, errormessage: false, pattern: false } });
+
+        const input = wrapper.find('input');
+        expect(input.attributes('data-errormessage')).toBeUndefined();
+        expect(input.attributes('pattern')).toBeUndefined();
+    });
 });
