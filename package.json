@@ -48,7 +48,7 @@
         "popper.js": "^1.16.1",
         "register-service-worker": "^1.7.2",
         "selectize": "^0.12.6",
-        "terser": "^4.8.1",
+        "terser": "^4.8.2",
         "tinycolor2": "^1.6.0",
         "vue": "^2.7.15",
         "vue-easymde": "^2.0.0",
