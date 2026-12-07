@@ -46,7 +46,7 @@ class ProjectEventHandler
 
     public static function prePackageUninstall(PackageEvent $event): void
     {
-        PrePackageUninstallScript::execute();
+        PrePackageUninstallScript::execute($event);
     }
 
     public static function corePostUpdate(Event $event): void

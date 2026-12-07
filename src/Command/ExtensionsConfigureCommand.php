@@ -6,6 +6,7 @@ namespace Bolt\Command;
 
 use Bolt\Common\Str;
 use Bolt\Extension\BaseExtension;
+use Bolt\Extension\ExtensionInterface;
 use Bolt\Extension\ExtensionRegistry;
 use ReflectionClass;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -29,14 +30,19 @@ class ExtensionsConfigureCommand extends Command
     {
         $this
             ->addOption('with-config', null, InputOption::VALUE_NONE, 'If set, Bolt will copy the default extension config.yaml file')
-            ->addOption('remove-services', null, InputOption::VALUE_NONE, 'If set, Bolt will remove the extension\'s services and routes files');
+            ->addOption('remove-services', null, InputOption::VALUE_OPTIONAL, 'If set, Bolt will remove the services and routes files of the given extension (its entrypoint class), or of all extensions', false);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $extensions = $this->extensionRegistry->getExtensions();
 
-        if ($input->getOption('remove-services')) {
+        $removeServices = $input->getOption('remove-services');
+        if ($removeServices !== false) {
+            if (is_string($removeServices)) {
+                $extensions = array_filter($extensions, fn (ExtensionInterface $extension): bool => $extension::class === mb_ltrim($removeServices, '\\'));
+            }
+
             $this->deleteExtensionRoutesAndServices($extensions);
 
             return Command::SUCCESS;
