@@ -1790,6 +1790,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/Content.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\\\DBAL\\\\Types\\\\Types\\:
+Use \\{@see Types\\:\\:DATETIME_IMMUTABLE\\} instead\\.$#',
+	'identifier' => 'classConstant.deprecated',
+	'count' => 4,
+	'path' => __DIR__ . '/src/Entity/Content.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Entity\\\\Content\\:\\:__call\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -2330,6 +2337,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/FieldTranslation.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\\\DBAL\\\\Types\\\\Types\\:
+Use \\{@see Types\\:\\:DATETIME_IMMUTABLE\\} instead\\.$#',
+	'identifier' => 'classConstant.deprecated',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Entity/Log.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Entity\\\\Log\\:\\:getContext\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -2414,6 +2428,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/Log.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\\\DBAL\\\\Types\\\\Types\\:
+Use \\{@see Types\\:\\:DATETIME_IMMUTABLE\\} instead\\.$#',
+	'identifier' => 'classConstant.deprecated',
+	'count' => 2,
+	'path' => __DIR__ . '/src/Entity/Media.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method getContentTypeSlug\\(\\) on Bolt\\\\Entity\\\\Content\\|null\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
@@ -2474,6 +2495,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/Taxonomy.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\\\DBAL\\\\Types\\\\Types\\:
+Use \\{@see Types\\:\\:DATETIME_IMMUTABLE\\} instead\\.$#',
+	'identifier' => 'classConstant.deprecated',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Entity/User.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Entity\\\\User\\:\\:__unserialize\\(\\) has parameter \\$data with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -2520,6 +2548,13 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Entity/User.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\\\DBAL\\\\Types\\\\Types\\:
+Use \\{@see Types\\:\\:DATETIME_IMMUTABLE\\} instead\\.$#',
+	'identifier' => 'classConstant.deprecated',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Entity/UserAuthToken.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type array\\|null supplied for foreach, only iterables are supported\\.$#',
@@ -2618,6 +2653,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Event/Listener/RelationFillListener.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Property Doctrine\\\\ORM\\\\Mapping\\\\ClassMetadata\\<Translation of Bolt\\\\Entity\\\\Translatable\\\\BoltTranslationInterface\\>\\:\\:\\$table \\(array\\{name\\: string, schema\\?\\: string, indexes\\?\\: array\\<Doctrine\\\\ORM\\\\Mapping\\\\IndexMapping\\>, uniqueConstraints\\?\\: array\\<Doctrine\\\\ORM\\\\Mapping\\\\IndexMapping\\>, options\\?\\: array\\<mixed\\>, quoted\\?\\: bool\\}\\) does not accept array\\{name\\: string, schema\\?\\: string, indexes\\?\\: array\\<Doctrine\\\\ORM\\\\Mapping\\\\IndexMapping\\>, uniqueConstraints\\: non\\-empty\\-array\\<array\\{columns\\: array\\{\'translatable_id\', \'locale\'\\}\\}\\|Doctrine\\\\ORM\\\\Mapping\\\\IndexMapping\\>, options\\?\\: array\\<mixed\\>, quoted\\?\\: bool\\}\\.$#',
+	'identifier' => 'assign.propertyType',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Event/Listener/TranslatableListener.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$headers on Symfony\\\\Component\\\\HttpFoundation\\\\Request\\|null\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
@@ -2640,6 +2681,13 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Event/Subscriber/AuthSubscriber.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\\\DBAL\\\\Types\\\\Types\\:
+Use \\{@see Types\\:\\:DATETIME_IMMUTABLE\\} instead\\.$#',
+	'identifier' => 'classConstant.deprecated',
+	'count' => 2,
+	'path' => __DIR__ . '/src/Event/Subscriber/TimedPublishSubscriber.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Event\\\\Subscriber\\\\TimedPublishSubscriber\\:\\:__construct\\(\\) has parameter \\$tablePrefix with no type specified\\.$#',
