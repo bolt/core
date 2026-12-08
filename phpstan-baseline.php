@@ -3434,6 +3434,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Storage/Directive/DirectiveHandler.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of method Illuminate\\\\Support\\\\Collection\\<\\*NEVER\\*,\\*NEVER\\*\\>\\:\\:get\\(\\) expects null, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Storage/Directive/DirectiveHandler.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$key of method Illuminate\\\\Support\\\\Collection\\<\\*NEVER\\*,\\*NEVER\\*\\>\\:\\:has\\(\\) expects array, string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/src/Storage/Directive/DirectiveHandler.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Storage\\\\Directive\\\\EarliestDirectiveHandler\\:\\:__invoke\\(\\) has parameter \\$directives with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -4408,12 +4420,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @var for variable \\$definition contains generic class Illuminate\\\\Support\\\\Collection but does not specify its types\\: TKey, TValue$#',
 	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Twig/FieldExtension.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unable to resolve the template type TKey in call to function collect$#',
-	'identifier' => 'argument.templateType',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Twig/FieldExtension.php',
 ];

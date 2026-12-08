@@ -7,5 +7,8 @@ parameters:
     treatPhpDocTypesAsCertain: false
     reportUnmatchedIgnoredErrors: true
 
+    dynamicConstantNames:
+        - Bolt\Version::VERSION
+
 includes:
 	- phpstan-baseline.php
