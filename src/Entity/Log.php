@@ -6,6 +6,7 @@ namespace Bolt\Entity;
 
 use Bolt\Repository\LogRepository;
 use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -31,8 +32,8 @@ class Log
     #[ORM\Column(name: 'level_name', type: Types::STRING, length: 50)]
     private string $levelName = '';
 
-    #[ORM\Column(name: 'created_at', type: Types::DATETIME_MUTABLE)]
-    private DateTime $createdAt;
+    #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE)]
+    private DateTimeImmutable $createdAt;
 
     #[ORM\Column(name: 'extra', type: Types::JSON, nullable: true)]
     private ?array $extra = null;
@@ -48,7 +49,7 @@ class Log
 
     public function __construct()
     {
-        $this->createdAt = new DateTime();
+        $this->createdAt = new DateTimeImmutable();
     }
 
     #[ORM\PrePersist]
@@ -133,12 +134,12 @@ class Log
 
     public function getCreatedAt(): DateTime
     {
-        return $this->createdAt;
+        return DateTime::createFromImmutable($this->createdAt);
     }
 
     public function setCreatedAt(DateTime $createdAt): self
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = DateTimeImmutable::createFromMutable($createdAt);
 
         return $this;
     }

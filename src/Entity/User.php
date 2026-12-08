@@ -8,6 +8,8 @@ use Bolt\Common\Json;
 use Bolt\Enum\UserStatus;
 use Bolt\Repository\UserRepository;
 use Cocur\Slugify\Slugify;
+use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Deprecated;
 use Doctrine\Common\Collections\Collection;
@@ -62,8 +64,8 @@ class User implements UserInterface, Serializable, PasswordAuthenticatedUserInte
     private array $roles = [];
 
     #[Groups('get_user')]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTimeInterface $lastseenAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $lastseenAt = null;
 
     #[ORM\Column(type: Types::STRING, length: 100, nullable: true)]
     private ?string $lastIp = null;
@@ -248,12 +250,12 @@ class User implements UserInterface, Serializable, PasswordAuthenticatedUserInte
 
     public function getLastseenAt(): ?DateTimeInterface
     {
-        return $this->lastseenAt;
+        return $this->lastseenAt !== null ? DateTime::createFromImmutable($this->lastseenAt) : null;
     }
 
     public function setLastseenAt(DateTimeInterface $lastseenAt): self
     {
-        $this->lastseenAt = $lastseenAt;
+        $this->lastseenAt = DateTimeImmutable::createFromInterface($lastseenAt);
 
         return $this;
     }

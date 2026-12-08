@@ -6,6 +6,7 @@ namespace Bolt\Entity;
 
 use Bolt\Repository\MediaRepository;
 use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -53,11 +54,11 @@ class Media
     #[ORM\JoinColumn(nullable: true)]
     private ?User $author = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private DateTimeInterface $createdAt;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private DateTimeImmutable $createdAt;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private DateTimeInterface $modifiedAt;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private DateTimeImmutable $modifiedAt;
 
     #[ORM\Column(type: Types::STRING, length: 191, nullable: true)]
     private ?string $title = null;
@@ -73,7 +74,7 @@ class Media
 
     public function __construct()
     {
-        $this->createdAt = new DateTime();
+        $this->createdAt = new DateTimeImmutable();
         $this->modifiedAt = $this->createdAt;
     }
 
@@ -187,24 +188,24 @@ class Media
 
     public function getCreatedAt(): ?DateTimeInterface
     {
-        return $this->createdAt;
+        return DateTime::createFromImmutable($this->createdAt);
     }
 
     public function setCreatedAt(DateTimeInterface $createdAt): self
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = DateTimeImmutable::createFromInterface($createdAt);
 
         return $this;
     }
 
     public function getModifiedAt(): ?DateTimeInterface
     {
-        return $this->modifiedAt;
+        return DateTime::createFromImmutable($this->modifiedAt);
     }
 
     public function setModifiedAt(DateTimeInterface $modifiedAt): self
     {
-        $this->modifiedAt = $modifiedAt;
+        $this->modifiedAt = DateTimeImmutable::createFromInterface($modifiedAt);
 
         return $this;
     }
