@@ -6,6 +6,7 @@ namespace Bolt\Entity;
 
 use Bolt\Repository\UserAuthTokenRepository;
 use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -24,13 +25,13 @@ class UserAuthToken
     #[ORM\Column(type: Types::STRING, length: 255)]
     private string $useragent = '';
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private DateTimeInterface $validity;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private DateTimeImmutable $validity;
 
     public function __construct()
     {
         // Default value, should be overridden in application code
-        $this->validity = new DateTime();
+        $this->validity = new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -64,12 +65,12 @@ class UserAuthToken
 
     public function getValidity(): ?DateTimeInterface
     {
-        return $this->validity;
+        return DateTime::createFromImmutable($this->validity);
     }
 
     public function setValidity(DateTimeInterface $validity): self
     {
-        $this->validity = $validity;
+        $this->validity = DateTimeImmutable::createFromInterface($validity);
 
         return $this;
     }

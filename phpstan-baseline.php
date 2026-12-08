@@ -1922,7 +1922,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/Content.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Bolt\\\\Entity\\\\Content\\:\\:\\$createdAt type mapping mismatch\\: property can contain DateTime\\|null but database expects DateTimeInterface\\.$#',
+	'message' => '#^Property Bolt\\\\Entity\\\\Content\\:\\:\\$createdAt type mapping mismatch\\: property can contain DateTimeImmutable\\|null but database expects DateTimeImmutable\\.$#',
 	'identifier' => 'doctrine.columnType',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Entity/Content.php',

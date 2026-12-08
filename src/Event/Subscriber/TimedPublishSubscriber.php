@@ -7,7 +7,7 @@ namespace Bolt\Event\Subscriber;
 use Bolt\Doctrine\TablePrefixTrait;
 use Bolt\Entity\Content;
 use Bolt\Log\LoggerTrait;
-use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
@@ -41,7 +41,7 @@ class TimedPublishSubscriber implements EventSubscriberInterface
     public function onKernelRequest(): void
     {
         $conn = $this->defaultConnection;
-        $now = Carbon::now('UTC');
+        $now = CarbonImmutable::now('UTC');
 
         // Publish timed Content records when 'publish_at' has passed and Depublish published Content
         // records when 'depublish_at' has passed. Note: Placeholders in DBAL don't work for tablenames.
@@ -55,8 +55,8 @@ class TimedPublishSubscriber implements EventSubscriberInterface
         );
 
         try {
-            $conn->executeStatement($queryPublish, ['now' => $now], ['now' => Types::DATETIME_MUTABLE]);
-            $conn->executeStatement($queryDepublish, ['now' => $now], ['now' => Types::DATETIME_MUTABLE]);
+            $conn->executeStatement($queryPublish, ['now' => $now], ['now' => Types::DATETIME_IMMUTABLE]);
+            $conn->executeStatement($queryDepublish, ['now' => $now], ['now' => Types::DATETIME_IMMUTABLE]);
         } catch (Throwable $exception) {
             // Fail silently for the user, but log at debug level for diagnostics.
             $this->logger->debug('Failed to publish/depublish timed content', ['exception' => $exception]);
