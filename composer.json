@@ -9,7 +9,7 @@
         "ext-mbstring": "*",
         "ext-pdo": "*",
         "composer-runtime-api": "^2",
-        "api-platform/core": "^4.0",
+        "api-platform/core": "^4.3.23",
         "babdev/pagerfanta-bundle": "^4.5",
         "beberlei/doctrineextensions": "^1.3",
         "bolt/common": "^3.0.5",
@@ -94,7 +94,6 @@
     },
     "conflict": {
         "acmecorp/reference-extension": "<2.0",
-        "api-platform/core": "4.3.16",
         "bolt/article": "<3.0",
         "bolt/configuration-notices-widget": "<3.0",
         "bolt/newswidget": "<2.0",
