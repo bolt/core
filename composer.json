@@ -38,7 +38,7 @@
         "monolog/monolog": "^3.9",
         "nelexa/zip": "^3.3 || ^4.0",
         "nelmio/cors-bundle": "^2.1",
-        "nesbot/carbon": "^3.8",
+        "nesbot/carbon": "^3.15.2",
         "pagerfanta/doctrine-orm-adapter": "^4.7",
         "php-translation/symfony-bundle": "^0.16",
         "phpdocumentor/reflection-docblock": "^5.3",
