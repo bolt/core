@@ -53,7 +53,7 @@ class ImageController
 
         $this->parseParameters($paramString);
         $this->createServer($request);
-        $this->saveThumb($request, $filename);
+        $this->saveThumb($request, $paramString, $filename);
 
         return $this->buildResponse($request, $filename);
     }
@@ -82,9 +82,15 @@ class ImageController
         return $this->config->getPath($path, $absolute, $additional);
     }
 
-    private function saveThumb(Request $request, string $filename): void
+    private function saveThumb(Request $request, string $paramString, string $filename): void
     {
         if (! $this->config->get('general/thumbnails/save_files', true)) {
+            return;
+        }
+
+        // The thumbnail must be stored on the exact path of its URL, so the webserver can serve it directly.
+        // Only save when the URL alone identifies the image, and when it can't point outside of the thumbs folder.
+        if ($request->query->has('path') || ! preg_match('/^[\w×-]+$/Du', $paramString)) {
             return;
         }
 
@@ -94,7 +100,7 @@ class ImageController
 
         $thumbPath = Path::join(
             $this->getPath($request, 'thumbs'),
-            $this->parameterPath(),
+            $paramString,
             $filename
         );
 
@@ -213,18 +219,6 @@ class ImageController
             'c', 'crop' => 'crop',
             default => $fit,
         };
-    }
-
-    private function parameterPath(): string
-    {
-        return sprintf(
-            '%d_%d_%d_%s_%s',
-            $this->parameters['w'] ?? 0,
-            $this->parameters['h'] ?? 0,
-            $this->parameters['q'] ?? 0,
-            $this->parameters['fit'] ?? '',
-            $this->parameters['location'] ?? ''
-        );
     }
 
     public function sendErrorImage(): Response
