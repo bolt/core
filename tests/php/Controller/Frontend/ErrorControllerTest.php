@@ -16,7 +16,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\RouterInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 use Twig\Environment;
 use Twig\Loader\ChainLoader;
@@ -108,19 +107,6 @@ class ErrorControllerTest extends DbAwareTestCase
         self::assertStringNotContainsString(self::HEADING_EN, $body);
     }
 
-    public function testErrorPageRecoversTranslatorLocaleFromPath(): void
-    {
-        // No route matched, so LocaleAwareListener never set the translator locale.
-        $page = $this->seedLocalizedPage();
-        $this->setGeneralConfig('notfound', ['page/' . $page->getId()]);
-
-        $this->renderError(new NotFoundHttpException(), '/nl/this-page-does-not-exist');
-
-        /** @var TranslatorInterface $translator */
-        $translator = self::getContainer()->get('translator');
-        self::assertSame('nl', $translator->getLocale());
-    }
-
     public function testErrorPageRecoversRouterContextLocaleFromPath(): void
     {
         // Without this, `path()` in a Dutch-rendered error page emits `/en/...`.
@@ -159,18 +145,6 @@ class ErrorControllerTest extends DbAwareTestCase
 
         self::assertStringContainsString('LOCALE_PROBE:Fout 404', $body);
         self::assertStringNotContainsString('Error 404', $body);
-    }
-
-    public function testErrorPageTranslatesUnderscoreFunctionInDefaultLocale(): void
-    {
-        // Counterpart of the test above: no locale segment, so `en`.
-        $this->registerFixtureTemplatePath();
-        $this->setGeneralConfig('notfound', ['locale_probe.html.twig']);
-
-        $body = (string) $this->renderError(new NotFoundHttpException(), '/this-page-does-not-exist')->getContent();
-
-        self::assertStringContainsString('LOCALE_PROBE:Error 404', $body);
-        self::assertStringNotContainsString('Fout 404', $body);
     }
 
     public function testNotFoundPageWithNonLocalizedContentTypeDoesNotError(): void

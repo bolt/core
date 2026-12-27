@@ -39,15 +39,10 @@ class ErrorController extends SymfonyErrorController implements ErrorZoneInterfa
         private readonly Security $security,
         private readonly RequestStack $requestStack,
         private readonly LocaleSwitcher $localeSwitcher,
-        string $locales,
+        private readonly string $locales,
     ) {
         parent::__construct($httpKernel, $this->templateController, $errorRenderer);
-
-        $this->localeCodes = explode('|', $locales);
     }
-
-    /** @var list<string> */
-    private readonly array $localeCodes;
 
     /**
      * Show an exception. Mainly used for custom 404 pages, otherwise falls back
@@ -167,36 +162,23 @@ class ErrorController extends SymfonyErrorController implements ErrorZoneInterfa
     }
 
     /**
-     * Recovers the locale from the first path segment (e.g. `/de/...` => `de`),
-     * which Symfony's `LocaleListener` never did because no route matched.
-     *
-     * Applied to the given request and to the current one (a sub-request when an
-     * error page is rendered, which Twig's `app.request` resolves to). The
-     * `LocaleSwitcher` then syncs the translator and the router's `RequestContext`,
-     * so `{% trans %}` strings and `path()` calls follow suit.
+     * Applies the locale of the URL (`/de/...` => `de`) to the given request, the
+     * error sub-request, the translator and the router.
      */
     private function setLocaleFromPath(Request $request): void
     {
-        // Only derive the locale from the path when routing didn't run. With a
-        // matched route the locale is already set, and the first segment is a
-        // ContentType slug rather than a locale: a ContentType `it` isn't Italian.
+        // With a matched route the locale is already set, and the first segment can
+        // be a ContentType slug instead of a locale.
         if (! $request->attributes->has('_route')) {
-            // Cast: `mb_trim()` is analysed as `string|false`, but `getPathInfo()`
-            // always returns a string.
-            $segment = explode('/', (string) mb_trim($request->getPathInfo(), '/'))[0];
+            $segment = explode('/', $request->getPathInfo())[1] ?? '';
 
-            if ($segment !== '' && in_array($segment, $this->localeCodes, true)) {
+            if (in_array($segment, explode('|', $this->locales), true)) {
                 $request->setLocale($segment);
             }
         }
 
-        // The error sub-request is a fresh Request that never saw the URL's locale,
-        // so propagate it regardless of how the locale was determined.
-        $currentRequest = $this->requestStack->getCurrentRequest();
-        if ($currentRequest instanceof Request && $currentRequest !== $request) {
-            $currentRequest->setLocale($request->getLocale());
-        }
-
+        // The error sub-request never saw the locale of the URL
+        $this->requestStack->getCurrentRequest()?->setLocale($request->getLocale());
         $this->localeSwitcher->setLocale($request->getLocale());
     }
 
@@ -209,7 +191,6 @@ class ErrorController extends SymfonyErrorController implements ErrorZoneInterfa
             // We wrap it in a try/catch, because we wouldn't want to
             // trigger a 404 within a 404 now, would we?
             try {
-                // Pass the locale explicitly, or the record falls back to the default.
                 return $this->detailController->record($request, $slug, $contentType, false, $request->getLocale());
             } catch (NotFoundHttpException) {
                 // Just continue to the next one.
