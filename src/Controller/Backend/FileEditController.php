@@ -77,8 +77,10 @@ class FileEditController extends TwigAwareController implements BackendZoneInter
         $basepath = $this->config->getPath($locationName);
         $filename = $this->config->getPath($basepath, true, $file);
 
+        $isConfigYaml = $locationName === 'config' && in_array($extension, ['yml', 'yaml'], true);
+
         // Make sure we don't rename the file to something that we're not allowed to, or move it out of the root
-        if ((! $this->config->getFileTypes()->contains($extension)) ||
+        if ((! $isConfigYaml && ! $this->config->getFileTypes()->contains($extension)) ||
             (Str::startsWith(Path::makeRelative($filename, $basepath), '../'))) {
             $this->addFlash('warning', 'You are not allowed to do that.');
             return $this->redirectToRoute('bolt_dashboard');
