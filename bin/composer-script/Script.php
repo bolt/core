@@ -57,7 +57,7 @@ class Script
         if (version_compare(Composer::getVersion(), '2.3-dev', '<')) {
             // Composer 2.2.x or lower
             /* @phpstan-ignore-next-line */
-            $process = new Process(implode(' ', $command));
+            $process = new Process(implode(' ', array_map(escapeshellarg(...), $command)));
         } else {
             // Composer 2.3.0 or higher
             $process = new Process($command);
