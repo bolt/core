@@ -68,6 +68,19 @@ class ContentHelper
             ];
         }
 
+        // A singleton is served at `/{slug}`, unless its listing is viewless or it has a custom route
+        $definition = $record->getDefinition();
+        if ($definition?->get('singleton') && ! $definition->get('viewless_listing')
+            && in_array($definition->get('record_route'), ['record', 'record_locale'], true)) {
+            return [
+                'route' => 'listing_locale',
+                'params' => [
+                    'contentTypeSlug' => $record->getContentTypeSingularSlug(),
+                    '_locale' => $locale,
+                ],
+            ];
+        }
+
         return [
             'route' => $record->getDefinition()->get('record_route'),
             'params' => [
