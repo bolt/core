@@ -2288,6 +2288,12 @@
         <target>Datei erfolgreich gelöscht!</target>
       </segment>
     </unit>
+    <unit id="3DxrxKY" name="file.duplicate_success">
+      <segment>
+        <source>file.duplicate_success</source>
+        <target>Datei erfolgreich dupliziert!</target>
+      </segment>
+    </unit>
     <unit id="wHPoBzP" name="file.delete_confirm">
       <notes>
         <note category="file-source" priority="1">bolt-core/templates/finder/_files_actions.html.twig:42</note>
@@ -3057,7 +3063,7 @@
       </notes>
       <segment>
         <source>content.validation_errors</source>
-        <target>Fehler beim validieren</target>
+        <target>Inhalt konnte nicht gespeichert werden, bitte korrigieren Sie die Fehler</target>
       </segment>
     </unit>
     <unit id="VNOIZGY" name="filemanager.delete_folder_error">
@@ -3068,6 +3074,12 @@
       <segment>
         <source>filemanager.delete_folder_error</source>
         <target>Ordner konnte nicht gelöscht werden</target>
+      </segment>
+    </unit>
+    <unit id="0PsI1zu" name="filemanager.delete_folder_missing">
+      <segment>
+        <source>filemanager.delete_folder_missing</source>
+        <target>Ordner existiert nicht</target>
       </segment>
     </unit>
     <unit id="1LzKCXS" name="&lt;strong&gt;Well done!&lt;/strong&gt; You successfully read this important alert message.">
@@ -3432,6 +3444,12 @@
       <segment>
         <source>danger</source>
         <target>Achtung</target>
+      </segment>
+    </unit>
+    <unit id="ygD8z7Q" name="error">
+      <segment>
+        <source>error</source>
+        <target>Fehler</target>
       </segment>
     </unit>
   </file>

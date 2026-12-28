@@ -479,6 +479,12 @@
         <target>Content updated successfully</target>
       </segment>
     </unit>
+    <unit id="iH0RRIt" name="content.validation_errors">
+      <segment>
+        <source>content.validation_errors</source>
+        <target>Content could not be saved, please correct the errors</target>
+      </segment>
+    </unit>
     <unit id="IB0mNQh" name="content.created_successfully">
       <notes>
         <note>src/Controller/Backend/EditMediaController.php:157</note>
@@ -2215,6 +2221,12 @@
         <target>File deleted successfully!</target>
       </segment>
     </unit>
+    <unit id="3DxrxKY" name="file.duplicate_success">
+      <segment>
+        <source>file.duplicate_success</source>
+        <target>File duplicated successfully!</target>
+      </segment>
+    </unit>
     <unit id="wHPoBzP" name="file.delete_confirm">
       <segment>
         <source>file.delete_confirm</source>
@@ -2389,6 +2401,24 @@
         <target>Warning</target>
       </segment>
     </unit>
+    <unit id="Ej.WZqo" name="danger">
+      <segment>
+        <source>danger</source>
+        <target>Error</target>
+      </segment>
+    </unit>
+    <unit id="ygD8z7Q" name="error">
+      <segment>
+        <source>error</source>
+        <target>Error</target>
+      </segment>
+    </unit>
+    <unit id="Bicbr0l" name="info">
+      <segment>
+        <source>info</source>
+        <target>Information</target>
+      </segment>
+    </unit>
     <unit id="4fyuUU." name="filemanager.create_folder_already_exists">
       <segment>
         <source>filemanager.create_folder_already_exists</source>
@@ -2411,6 +2441,18 @@
       <segment>
         <source>filemanager.delete_folder_successful</source>
         <target>Folder deleted successfully</target>
+      </segment>
+    </unit>
+    <unit id="VNOIZGY" name="filemanager.delete_folder_error">
+      <segment>
+        <source>filemanager.delete_folder_error</source>
+        <target>Could not delete folder</target>
+      </segment>
+    </unit>
+    <unit id="0PsI1zu" name="filemanager.delete_folder_missing">
+      <segment>
+        <source>filemanager.delete_folder_missing</source>
+        <target>Folder does not exist</target>
       </segment>
     </unit>
     <unit id="a6Xhtq0" name="folder.create_new">
