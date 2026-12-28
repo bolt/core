@@ -112,7 +112,7 @@ class GeneralParser extends BaseParser
                 'fallback_when_missing' => true,
                 'remove_default_locale_on_canonical' => true,
             ],
-            'omit_backgrounds' => false,
+            'omit_backgrounds' => true,
             'omit_meta_generator_tag' => false,
             'omit_canonical_link' => false,
             'user_avatar' => [

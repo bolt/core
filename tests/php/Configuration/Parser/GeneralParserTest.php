@@ -71,6 +71,15 @@ class GeneralParserTest extends ParserTestBase
         $this->assertSame(self::getBasePath() . 'bogus_local.yaml', $generalParser->getFilenameLocalOverrides());
     }
 
+    public function testBackgroundsAreOmittedByDefault(): void
+    {
+        $file = self::getBasePath() . 'bogus.yaml';
+        $generalParser = new GeneralParser($this->getProjectDir(), $file);
+        $config = $generalParser->parse();
+
+        $this->assertTrue($config['omit_backgrounds']);
+    }
+
     public function testLocalOverridesParse(): void
     {
         $file = self::getBasePath() . 'bogus.yaml';
