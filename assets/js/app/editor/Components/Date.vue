@@ -39,6 +39,8 @@
                 </i>
             </button>
         </div>
+        <!-- A disabled input isn't submitted, and the backend treats a missing date as a changed one -->
+        <input v-if="readonly" type="hidden" :name="name" :form="form" :value="val" />
     </div>
 </template>
 

@@ -36,9 +36,10 @@ describe('As an Admin I want to change the title and the locale of a record', ()
         cy.get(
             '#multiselect-localeswitcher div.multiselect__select',
         ).scrollIntoView();
+        cy.get('#multiselect-localeswitcher div.multiselect__select').click();
         cy.get(
             '#multiselect-localeswitcher div.multiselect__content-wrapper > ul > li:nth-child(2) > span',
-        ).click({ force: true });
+        ).click();
 
         cy.get('input[id="field-title"]').clear();
         cy.get('input[id="field-title"]').type('Changed title NL');

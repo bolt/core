@@ -124,6 +124,17 @@ describe('EditorDate', () => {
         expect(wrapper.find('button[data-toggle]').classes()).toContain('btn-outline-secondary');
     });
 
+    it('still submits the date when read-only', async () => {
+        const form = document.createElement('form');
+        form.id = 'editcontent';
+        document.body.append(form);
+        mountDate({ readonly: true });
+        await nextTick();
+
+        expect(new FormData(form).getAll('fields[publishedAt]')).toEqual(['2024-03-15 10:00:00']);
+        form.remove();
+    });
+
     it('uses the default english locale without loading a locale file', async () => {
         const wrapper = mountDate({ locale: 'en' });
         await nextTick();
