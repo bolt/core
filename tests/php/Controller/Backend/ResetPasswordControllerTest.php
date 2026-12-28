@@ -36,4 +36,17 @@ class ResetPasswordControllerTest extends DbAwareTestCase
         $this->assertSelectorExists('form');
         $this->assertSelectorExists('input[name="reset_password_request_form[email]"]');
     }
+
+    /**
+     * The reason why a reset failed is translated in the domain of the ResetPasswordBundle.
+     */
+    public function testInvalidTokenErrorIsTranslated(): void
+    {
+        // The token is stored in the session, and validated after the redirect
+        $this->client->request('GET', '/bolt/reset-password/reset/invalid-token');
+        $this->client->request('GET', '/bolt/reset-password/reset?_locale=cs');
+        $this->client->followRedirect();
+
+        $this->assertSelectorTextContains('.alert-danger', 'Odkaz pro resetování hesla je neplatný.');
+    }
 }
