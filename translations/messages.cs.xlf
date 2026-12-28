@@ -479,6 +479,12 @@
         <target>Obsah byl úspěšně upraven</target>
       </segment>
     </unit>
+    <unit id="iH0RRIt" name="content.validation_errors">
+      <segment>
+        <source>content.validation_errors</source>
+        <target>Obsah se nepodařilo uložit, opravte prosím chyby</target>
+      </segment>
+    </unit>
     <unit id="IB0mNQh" name="content.created_successfully">
       <notes>
         <note>src/Controller/Backend/EditMediaController.php:157</note>
@@ -2167,6 +2173,12 @@
         <target>Soubor byl úspěšně smazán!</target>
       </segment>
     </unit>
+    <unit id="3DxrxKY" name="file.duplicate_success">
+      <segment>
+        <source>file.duplicate_success</source>
+        <target>Soubor byl úspěšně duplikován!</target>
+      </segment>
+    </unit>
     <unit id="wHPoBzP" name="file.delete_confirm">
       <segment state="translated">
         <source>file.delete_confirm</source>
@@ -2341,6 +2353,24 @@
         <target>Varování</target>
       </segment>
     </unit>
+    <unit id="Ej.WZqo" name="danger">
+      <segment>
+        <source>danger</source>
+        <target>Chyba</target>
+      </segment>
+    </unit>
+    <unit id="ygD8z7Q" name="error">
+      <segment>
+        <source>error</source>
+        <target>Chyba</target>
+      </segment>
+    </unit>
+    <unit id="Bicbr0l" name="info">
+      <segment>
+        <source>info</source>
+        <target>Informace</target>
+      </segment>
+    </unit>
     <unit id="4fyuUU." name="filemanager.create_folder_already_exists">
       <segment>
         <source>filemanager.create_folder_already_exists</source>
@@ -2363,6 +2393,18 @@
       <segment>
         <source>filemanager.delete_folder_successful</source>
         <target>Složka byla úspěšně odstraněna</target>
+      </segment>
+    </unit>
+    <unit id="VNOIZGY" name="filemanager.delete_folder_error">
+      <segment>
+        <source>filemanager.delete_folder_error</source>
+        <target>Nepodařilo se odstranit složku</target>
+      </segment>
+    </unit>
+    <unit id="0PsI1zu" name="filemanager.delete_folder_missing">
+      <segment>
+        <source>filemanager.delete_folder_missing</source>
+        <target>Složka neexistuje</target>
       </segment>
     </unit>
     <unit id="a6Xhtq0" name="folder.create_new">

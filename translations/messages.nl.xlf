@@ -319,6 +319,12 @@
         <target>Locale</target>
       </segment>
     </unit>
+    <unit id="iH0RRIt" name="content.validation_errors">
+      <segment>
+        <source>content.validation_errors</source>
+        <target>De inhoud kon niet worden opgeslagen, corrigeer de fouten</target>
+      </segment>
+    </unit>
     <unit id="98Q5SA2" name="label.backend_theme">
       <segment>
         <source>label.backend_theme</source>
@@ -1825,6 +1831,12 @@
         <target>Inhoud</target>
       </segment>
     </unit>
+    <unit id="3DxrxKY" name="file.duplicate_success">
+      <segment>
+        <source>file.duplicate_success</source>
+        <target>Bestand succesvol gedupliceerd!</target>
+      </segment>
+    </unit>
     <unit id="wHPoBzP" name="file.delete_confirm">
       <segment>
         <source>file.delete_confirm</source>
@@ -2113,13 +2125,31 @@
     <unit id="Bicbr0l" name="info">
       <segment>
         <source>info</source>
-        <target>info</target>
+        <target>Informatie</target>
+      </segment>
+    </unit>
+    <unit id="VNOIZGY" name="filemanager.delete_folder_error">
+      <segment>
+        <source>filemanager.delete_folder_error</source>
+        <target>Map kon niet worden verwijderd</target>
+      </segment>
+    </unit>
+    <unit id="0PsI1zu" name="filemanager.delete_folder_missing">
+      <segment>
+        <source>filemanager.delete_folder_missing</source>
+        <target>Map bestaat niet</target>
       </segment>
     </unit>
     <unit id="Ej.WZqo" name="danger">
       <segment>
         <source>danger</source>
-        <target>gevaar</target>
+        <target>Fout</target>
+      </segment>
+    </unit>
+    <unit id="ygD8z7Q" name="error">
+      <segment>
+        <source>error</source>
+        <target>Fout</target>
       </segment>
     </unit>
   </file>
