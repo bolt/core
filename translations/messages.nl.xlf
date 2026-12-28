@@ -1957,6 +1957,12 @@
         <target>Wachtwoord vergeten</target>
       </segment>
     </unit>
+    <unit id="5Xr92sQ" name="reset_password.problem_with_request">
+      <segment>
+        <source>reset_password.problem_with_request</source>
+        <target>Er is een probleem opgetreden bij het verwerken van je verzoek om je wachtwoord te herstellen - %s</target>
+      </segment>
+    </unit>
     <unit id="qoZwSEY" name="action.preview_secure_share">
       <segment>
         <source>action.preview_secure_share</source>
