@@ -54,9 +54,9 @@ omit_backgrounds: true
 omit_meta_generator_tag: false
 
 headers:
-  # Allow of Google's FLoC by setting this to `true` (defaults to `false` for opt-out)
-  # https://github.com/symfony/symfony/pull/40989
-  allow-floc: false
+  # FLoC was retired, so default to `true` to avoid emitting the deprecated
+  # `Permissions-Policy: interest-cohort=()` header.
+  allow_floc: true
   # Add Bolt's "Powered By" (defaults to `true`)
   powered_by: true
 
