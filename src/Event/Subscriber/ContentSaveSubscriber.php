@@ -16,11 +16,11 @@ class ContentSaveSubscriber implements EventSubscriberInterface
     public const PRIORITY = 100;
 
     public function __construct(
-        private TagAwareCacheInterface $cache
+        private readonly TagAwareCacheInterface $cache,
     ) {
     }
 
-    public function postSave(ContentEvent $event): ContentEvent
+    public function postSave(ContentEvent $event): void
     {
         $this->flushCaches($event);
 
@@ -31,11 +31,9 @@ class ContentSaveSubscriber implements EventSubscriberInterface
             'title' => $event->getContent()->getExtras()['title'],
         ];
         $this->logger->info('Saved content "{title}" ({content_type} № {content_id})', $context);
-
-        return $event;
     }
 
-    public function preDelete(ContentEvent $event): ContentEvent
+    public function preDelete(ContentEvent $event): void
     {
         // Saving an entry in the log now. post_delete doesn't have content anymore.
         $context = [
@@ -45,15 +43,11 @@ class ContentSaveSubscriber implements EventSubscriberInterface
         ];
 
         $this->logger->info('Deleted content "{title}" ({content_type} № {content_id})', $context);
-
-        return $event;
     }
 
-    public function postDelete(ContentEvent $event): ContentEvent
+    public function postDelete(ContentEvent $event): void
     {
         $this->flushCaches($event);
-
-        return $event;
     }
 
     public static function getSubscribedEvents(): array
