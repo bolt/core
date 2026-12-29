@@ -104,7 +104,7 @@ class ContentHelper
 
         if ($record->getId() && $definition !== null && $definition->has($which)) {
             $format = $definition->get($which);
-            if (is_string($format) && mb_strpos($format, '{') !== false) {
+            if (is_string($format) && str_contains($format, '{')) {
                 return true;
             }
         }

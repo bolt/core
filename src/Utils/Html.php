@@ -92,7 +92,7 @@ class Html
 
     public static function makeAbsoluteLink(string $link): string
     {
-        if (mb_strpos($link, '://') !== false || mb_substr($link, 0, 2) === '//') {
+        if (str_contains($link, '://') || mb_substr($link, 0, 2) === '//') {
             return $link;
         }
 

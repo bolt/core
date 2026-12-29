@@ -348,7 +348,7 @@ class ContentEditController extends TwigAwareController implements BackendZoneIn
 
         if (isset($formData['taxonomy'])) {
             foreach ($formData['taxonomy'] as $fieldName => $taxonomy) {
-                if (mb_strpos((string) $fieldName, 'sortorder') !== false) {
+                if (str_contains((string) $fieldName, 'sortorder')) {
                     continue;
                 }
                 $order = 0;

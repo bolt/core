@@ -92,7 +92,7 @@ class ExtensionRegistry
         $name .= '\\';
 
         foreach ($this->extensions as $key => $extension) {
-            if (mb_strpos($key, $name) !== false) {
+            if (str_contains($key, $name)) {
                 return $extension;
             }
         }
