@@ -42,7 +42,7 @@ class HomepageController extends TwigAwareController implements FrontendZoneInte
                 '_locale' => $request->getLocale(),
             ]);
 
-            return $this->forward('Bolt\Controller\Frontend\ListingController::listing', $params);
+            return $this->forward(ListingController::class . '::listing', $params);
         }
 
         // @todo Get $homepage content, using "setcontent"

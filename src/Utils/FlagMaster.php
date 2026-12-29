@@ -43,7 +43,7 @@ class FlagMaster
      *
      * @throws Exception
      */
-    private static function code2unicode($code): string
+    private static function code2unicode(string $code): string
     {
         $arr = mb_str_split($code);
         $str = '';
