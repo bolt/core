@@ -794,12 +794,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Configuration/Content/FieldType.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Configuration\\\\Content\\\\FieldType\\:\\:__construct\\(\\) has parameter \\$items with no value type specified in iterable type array\\|Illuminate\\\\Support\\\\Collection\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Configuration/Content/FieldType.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Configuration\\\\Content\\\\FieldType\\:\\:defaults\\(\\) return type with generic class Illuminate\\\\Support\\\\Collection does not specify its types\\: TKey, TValue$#',
 	'identifier' => 'missingType.generics',
 	'count' => 1,
@@ -915,12 +909,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Configuration\\\\Parser\\\\ContentTypesParser\\:\\:parseField\\(\\) has parameter \\$field with no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Configuration/Parser/ContentTypesParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Configuration\\\\Parser\\\\ContentTypesParser\\:\\:parseField\\(\\) has parameter \\$field with no value type specified in iterable type array\\|Illuminate\\\\Support\\\\Collection\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Configuration/Parser/ContentTypesParser.php',
@@ -2108,12 +2096,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/Field/FilelistField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Entity\\\\Field\\\\FilelistField\\:\\:getJsonValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Entity/Field/FilelistField.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Entity\\\\Field\\\\FilelistField\\:\\:getRawValue\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -2164,12 +2146,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Entity\\\\Field\\\\ImagelistField\\:\\:getDefaultValue\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Entity/Field/ImagelistField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Entity\\\\Field\\\\ImagelistField\\:\\:getJsonValue\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Entity/Field/ImagelistField.php',
 ];
@@ -2432,19 +2408,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Entity/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Entity\\\\Relation\\:\\:getDefinition\\(\\) return type has no value type specified in iterable type array\\|Bolt\\\\Configuration\\\\Content\\\\ContentType\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Entity/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Bolt\\\\Entity\\\\Relation\\:\\:\\$definition type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Entity/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Bolt\\\\Entity\\\\Relation\\:\\:\\$definition type has no value type specified in iterable type array\\|Bolt\\\\Configuration\\\\Content\\\\ContentType\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Entity/Relation.php',
@@ -4408,12 +4372,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @var for variable \\$definition contains generic class Illuminate\\\\Support\\\\Collection but does not specify its types\\: TKey, TValue$#',
 	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Twig/FieldExtension.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unable to resolve the template type TKey in call to function collect$#',
-	'identifier' => 'argument.templateType',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Twig/FieldExtension.php',
 ];
