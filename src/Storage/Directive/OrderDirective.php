@@ -136,7 +136,7 @@ class OrderDirective
         if (mb_strpos($order, '-') === 0) {
             $direction = 'DESC';
             $order = mb_substr($order, 1);
-        } elseif (mb_strpos($order, ' DESC') !== false) {
+        } elseif (str_contains($order, ' DESC')) {
             $direction = 'DESC';
             $order = str_replace(' DESC', '', $order);
         } else {
@@ -160,7 +160,7 @@ class OrderDirective
 
     protected function isMultiOrderQuery(string $order): bool
     {
-        return mb_strpos($order, ',') !== false;
+        return str_contains($order, ',');
     }
 
     protected function isActualField(QueryInterface $query, string $name): bool

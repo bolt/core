@@ -78,7 +78,7 @@ final class Version
      */
     public static function forComposer(): string
     {
-        if (mb_strpos(static::VERSION, ' ') === false) {
+        if (! str_contains(static::VERSION, ' ')) {
             return static::VERSION;
         }
 
@@ -99,7 +99,7 @@ final class Version
 
     public static function name(): ?string
     {
-        if (mb_strpos(static::VERSION, ' ') === false) {
+        if (! str_contains(static::VERSION, ' ')) {
             return null;
         }
 

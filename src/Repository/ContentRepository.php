@@ -266,7 +266,7 @@ class ContentRepository extends ServiceEntityRepository
         if (mb_strpos($order, '-') === 0) {
             $direction = 'DESC';
             $order = mb_substr($order, 1);
-        } elseif (mb_strpos($order, ' DESC') !== false) {
+        } elseif (str_contains($order, ' DESC')) {
             $direction = 'DESC';
             $order = str_replace(' DESC', '', $order);
         } else {
