@@ -16,6 +16,7 @@ use Symfony\Component\Filesystem\Path;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Throwable;
 
 class ImageController
@@ -38,7 +39,7 @@ class ImageController
     ) {
     }
 
-    #[Route(path: '/thumbs/{paramString}/{filename}', name: 'thumbnail', requirements: ['filename' => '.+'], methods: [Request::METHOD_GET])]
+    #[Route(path: '/thumbs/{paramString}/{filename}', name: 'thumbnail', requirements: ['filename' => Requirement::CATCH_ALL], methods: [Request::METHOD_GET])]
     public function thumbnail(Request $request, string $paramString, string $filename): Response
     {
         if (! $this->isImage($filename)) {

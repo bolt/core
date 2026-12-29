@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
@@ -60,7 +61,7 @@ class FileEditController extends TwigAwareController implements BackendZoneInter
         return $this->render('@bolt/finder/editfile.html.twig', $context);
     }
 
-    #[Route(path: '/file-edit/{location}', name: 'bolt_file-edit_post', requirements: ['file' => '.+'], methods: [Request::METHOD_POST])]
+    #[Route(path: '/file-edit/{location}', name: 'bolt_file-edit_post', requirements: ['file' => Requirement::CATCH_ALL], methods: [Request::METHOD_POST])]
     public function save(Request $request, UrlGeneratorInterface $urlGenerator): Response
     {
         $this->validateCsrf($request, 'editfile');
