@@ -28,4 +28,8 @@ return RectorConfig::configure()
             'src/Entity/Relation.php',
             'src/Entity/ResetPasswordRequest.php',
         ],
+        Rector\Symfony\CodeQuality\Rector\Class_\EventSubscriberToAttributeRector::class,
+        Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
+            'src/Command/InfoCommand.php',
+        ]
     ]);
