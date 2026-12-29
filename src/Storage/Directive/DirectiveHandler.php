@@ -28,18 +28,18 @@ readonly class DirectiveHandler
         EarliestDirectiveHandler $earliestDirectiveHandler,
         RandomDirectiveHandler $randomDirectiveHandler
     ) {
-        $this->directives = collect();
-
-        $this->directives->put(GetQueryDirective::NAME, $getQueryDirective);
-        $this->directives->put(LimitDirective::NAME, $limitDirective);
-        $this->directives->put(OrderDirective::NAME, $orderDirective);
-        $this->directives->put(PageDirective::NAME, $pageDirective);
-        $this->directives->put(PrintQueryDirective::NAME, $printQueryDirective);
-        $this->directives->put(ReturnSingleDirective::NAME, $returnSingleDirective);
-        $this->directives->put(ReturnMultipleDirective::NAME, $returnMultipleDirective);
-        $this->directives->put(LatestDirectiveHandler::NAME, $latestDirectiveHandler);
-        $this->directives->put(EarliestDirectiveHandler::NAME, $earliestDirectiveHandler);
-        $this->directives->put(RandomDirectiveHandler::NAME, $randomDirectiveHandler);
+        $this->directives = collect([
+            GetQueryDirective::NAME => $getQueryDirective,
+            LimitDirective::NAME => $limitDirective,
+            OrderDirective::NAME => $orderDirective,
+            PageDirective::NAME => $pageDirective,
+            PrintQueryDirective::NAME => $printQueryDirective,
+            ReturnSingleDirective::NAME => $returnSingleDirective,
+            ReturnMultipleDirective::NAME => $returnMultipleDirective,
+            LatestDirectiveHandler::NAME => $latestDirectiveHandler,
+            EarliestDirectiveHandler::NAME => $earliestDirectiveHandler,
+            RandomDirectiveHandler::NAME => $randomDirectiveHandler,
+        ]);
     }
 
     public function canHandle(string $directive): bool
