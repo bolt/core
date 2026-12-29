@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace Bolt\Extension;
 
 use Bolt\Widget\WidgetInterface;
-use Bolt\Widgets;
 use Cocur\Slugify\Slugify;
 use Composer\Package\CompletePackageInterface;
 use Composer\Package\PackageInterface;
 use ComposerPackages\Packages;
 use ReflectionClass;
 use Symfony\Component\EventDispatcher\EventDispatcher;
-use Twig\Environment;
 use Twig\Loader\ChainLoader;
 use Twig\Loader\FilesystemLoader;
 
