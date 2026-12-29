@@ -539,9 +539,7 @@ class ContentEditController extends TwigAwareController implements BackendZoneIn
                 'slug' => $slug,
             ]);
 
-            if ($repoTaxonomy === null) {
-                $repoTaxonomy = $this->taxonomyRepository->factory($key, (string) $slug);
-            }
+            $repoTaxonomy ??= $this->taxonomyRepository->factory($key, (string) $slug);
 
             $repoTaxonomy->setSortorder($order);
 

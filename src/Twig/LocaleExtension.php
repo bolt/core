@@ -120,18 +120,14 @@ class LocaleExtension extends AbstractExtension
             $dateTime = Carbon::parse($dateTime);
         }
 
-        if ($format === null) {
-            $format = $this->config->get('general/date_format');
-        }
+        $format ??= $this->config->get('general/date_format');
 
         if ($locale === null) {
             $current = $this->getHtmlLang($this->twig);
             $locale = ! empty($current) ? $current : $this->defaultLocale;
         }
 
-        if ($timezone === null) {
-            $timezone = $this->config->get('general/timezone', null);
-        }
+        $timezone ??= $this->config->get('general/timezone', null);
 
         if ($timezone !== null) {
             $dateTime->setTimezone(new CarbonTimeZone($timezone));

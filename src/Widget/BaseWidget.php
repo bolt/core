@@ -263,9 +263,7 @@ abstract class BaseWidget implements WidgetInterface
 
     public function getSlug(): string
     {
-        if ($this->slug === null) {
-            $this->slug = Slugify::create()->slugify($this->getName());
-        }
+        $this->slug ??= Slugify::create()->slugify($this->getName());
 
         return $this->slug;
     }

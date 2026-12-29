@@ -21,9 +21,7 @@ trait BoltTranslatableTrait
     public function getTranslations(): Collection
     {
         // initialize collection, usually in ctor
-        if ($this->translations === null) {
-            $this->translations = new ArrayCollection();
-        }
+        $this->translations ??= new ArrayCollection();
 
         return $this->translations;
     }
@@ -44,9 +42,7 @@ trait BoltTranslatableTrait
     public function getNewTranslations(): Collection
     {
         // initialize collection, usually in ctor
-        if ($this->newTranslations === null) {
-            $this->newTranslations = new ArrayCollection();
-        }
+        $this->newTranslations ??= new ArrayCollection();
 
         return $this->newTranslations;
     }
@@ -127,9 +123,7 @@ trait BoltTranslatableTrait
      */
     protected function doTranslate(?string $locale = null, bool $fallbackToDefault = true): BoltTranslationInterface
     {
-        if ($locale === null) {
-            $locale = $this->getCurrentLocale();
-        }
+        $locale ??= $this->getCurrentLocale();
 
         $foundTranslation = $this->findTranslationByLocale($locale);
         if ($foundTranslation && ! $foundTranslation->isEmpty()) {
