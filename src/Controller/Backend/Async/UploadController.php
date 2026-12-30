@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bolt\Controller\Backend\Async;
 
-use Bolt\Common\Str;
 use Bolt\Configuration\Config;
 use Bolt\Controller\CsrfTrait;
 use Bolt\Factory\MediaFactory;
@@ -169,8 +168,11 @@ class UploadController extends AbstractController implements AsyncZoneInterface
         $basepath = $this->config->getPath($locationName);
         $target = $this->config->getPath($locationName, true, $path);
 
-        // Make sure we don't move it out of the root.
-        if (Str::startsWith(Path::makeRelative($target, $basepath), '../')) {
+        // Make sure we don't move it out of the root. Path::isBasePath() correctly
+        // rejects the bare '..' case (produced by Path::makeRelative() when $path
+        // resolves exactly to the parent of $basepath, e.g. $path = '../') that the
+        // former Str::startsWith($relative, '../') check missed.
+        if (! Path::isBasePath($basepath, Path::canonicalize($target))) {
             return new JsonResponse([
                 'error' => [
                     'message' => 'You are not allowed to do that.',
