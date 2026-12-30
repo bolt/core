@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bolt\Controller\Backend;
 
-use Bolt\Common\Str;
 use Bolt\Controller\CsrfTrait;
 use Bolt\Controller\TwigAwareController;
 use Bolt\Repository\MediaRepository;
@@ -79,9 +78,11 @@ class FileEditController extends TwigAwareController implements BackendZoneInter
 
         $isConfigYaml = $locationName === 'config' && in_array($extension, ['yml', 'yaml'], true);
 
-        // Make sure we don't rename the file to something that we're not allowed to, or move it out of the root
+        // Make sure we don't rename the file to something that we're not allowed to, or move it out of the root.
+        // Path::isBasePath() correctly rejects the bare '..' case that the former
+        // Str::startsWith($relative, '../') check missed (see UploadController::handleUpload()).
         if ((! $isConfigYaml && ! $this->config->getFileTypes()->contains($extension)) ||
-            (Str::startsWith(Path::makeRelative($filename, $basepath), '../'))) {
+            (! Path::isBasePath($basepath, Path::canonicalize($filename)))) {
             $this->addFlash('warning', 'You are not allowed to do that.');
             return $this->redirectToRoute('bolt_dashboard');
         }
