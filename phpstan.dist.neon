@@ -10,5 +10,9 @@ parameters:
     dynamicConstantNames:
         - Bolt\Version::VERSION
 
+    ignoreErrors:
+        # Deprecated constant in Doctrine DBAL. todo for release 7.0
+        - '#Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types#'
+
 includes:
 	- phpstan-baseline.php
