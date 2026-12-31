@@ -1,6 +1,15 @@
 Changelog
 =========
 
+## 6.1.11
+
+Released: 2026-12-31
+
+This release includes security-related fixes. Our thanks to @dendlRia, @mondmdd and @
+adityasunny06help-coder for identifying the issues and disclosing it to us responsibly! 👏🙏
+
+This release also includes some (translation) bugfixes.
+
 ## 6.1.10
 
 Released: 2026-10-24
