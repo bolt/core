@@ -118,8 +118,8 @@ class FileEditControllerTest extends TestCase
     private function createController(Session $session, array $acceptFileTypes): FileEditController
     {
         $controller = new FileEditController(
-            $this->createMock(MediaRepository::class),
-            $this->createMock(EntityManagerInterface::class)
+            $this->createStub(MediaRepository::class),
+            $this->createStub(EntityManagerInterface::class)
         );
 
         $csrfTokenManager = $this->createMock(CsrfTokenManagerInterface::class);
