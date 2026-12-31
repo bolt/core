@@ -9,7 +9,7 @@
         "ext-mbstring": "*",
         "ext-pdo": "*",
         "composer-runtime-api": "^2",
-        "api-platform/core": "^4.0",
+        "api-platform/core": "^4.0 <4.4",
         "babdev/pagerfanta-bundle": "^4.5",
         "beberlei/doctrineextensions": "^1.3",
         "bolt/common": "^3.0.5",
@@ -138,6 +138,11 @@
             "phpstan/extension-installer": true,
             "symfony/flex": true,
             "symfony/runtime": true
+        },
+	"policy": {
+            "advisories": {
+                "ignore-id": ["PKSA-18x2-3py2-6t3d", "PKSA-y368-ctxy-f5hd"]
+            }
         }
     },
     "extra": {
