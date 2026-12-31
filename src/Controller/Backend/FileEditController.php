@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bolt\Controller\Backend;
 
-use Bolt\Common\Str;
 use Bolt\Controller\CsrfTrait;
 use Bolt\Controller\TwigAwareController;
 use Bolt\Repository\MediaRepository;
@@ -18,6 +17,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Core\Exception\InvalidCsrfTokenException;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
@@ -60,7 +60,7 @@ class FileEditController extends TwigAwareController implements BackendZoneInter
         return $this->render('@bolt/finder/editfile.html.twig', $context);
     }
 
-    #[Route(path: '/file-edit/{location}', name: 'bolt_file-edit_post', requirements: ['file' => '.+'], methods: [Request::METHOD_POST])]
+    #[Route(path: '/file-edit/{location}', name: 'bolt_file-edit_post', requirements: ['file' => Requirement::CATCH_ALL], methods: [Request::METHOD_POST])]
     public function save(Request $request, UrlGeneratorInterface $urlGenerator): Response
     {
         $this->validateCsrf($request, 'editfile');
@@ -76,9 +76,13 @@ class FileEditController extends TwigAwareController implements BackendZoneInter
         $basepath = $this->config->getPath($locationName);
         $filename = $this->config->getPath($basepath, true, $file);
 
-        // Make sure we don't rename the file to something that we're not allowed to, or move it out of the root
-        if ((! $this->config->getFileTypes()->contains($extension)) ||
-            (Str::startsWith(Path::makeRelative($filename, $basepath), '../'))) {
+        $isConfigYaml = $locationName === 'config' && in_array($extension, ['yml', 'yaml'], true);
+
+        // Make sure we don't rename the file to something that we're not allowed to, or move it out of the root.
+        // Path::isBasePath() correctly rejects the bare '..' case that the former
+        // Str::startsWith($relative, '../') check missed (see UploadController::handleUpload()).
+        if ((! $isConfigYaml && ! $this->config->getFileTypes()->contains($extension)) ||
+            (! Path::isBasePath($basepath, Path::canonicalize($filename)))) {
             $this->addFlash('warning', 'You are not allowed to do that.');
             return $this->redirectToRoute('bolt_dashboard');
         }

@@ -8,6 +8,16 @@ Released: Not yet released
 - Bolt now allows the use of doctrine/doctrine-bundle ^3.2. Make sure to check your own implementation when upgrading!
 - The default query limit can now be configured. Thanks @Vondry! (https://github.com/bolt/core/pull/3727)
 
+## 6.1.11
+
+Released: 2026-12-31
+
+This release includes security-related fixes. Our thanks to @dendlRia, @mondmdd and @
+adityasunny06help-coder for identifying the issues and disclosing it to us responsibly! 👏🙏
+
+This release also includes some (translation) bugfixes.
+>>>>>>> 6.1
+
 ## 6.1.10
 
 Released: 2026-10-24

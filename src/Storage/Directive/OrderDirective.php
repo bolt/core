@@ -78,6 +78,19 @@ class OrderDirective
                 ->leftJoin('content.author', 'user')
                 ->addOrderBy('user.username', $direction);
         } elseif (in_array($order, $query->getTaxonomyFields(), true)) {
+            // The part after the dot is concatenated into the ORDER BY clause
+            // below, so it has to be a real field of the Taxonomy entity.
+            // Anything else would let a visitor inject arbitrary DQL/SQL
+            // expressions into the generated query.
+            if (! in_array($field, ['id', 'type', 'slug', 'name', 'sortorder'], true)) {
+                $this->notifications->warning(
+                    'Incorrect OrderBy clause for taxonomy field that does not exist',
+                    "A query with ordering on a Taxonomy field (`{$order}.{$field}`) that's not defined, will yield unexpected results. Update your `{% setcontent %}`-statement"
+                );
+
+                return;
+            }
+
             $taxonomy = 'taxonomy_' . $query->getIndex();
             $taxonomySlug = 'taxonomy_slug_' . $query->getIndex();
             $query
@@ -136,7 +149,7 @@ class OrderDirective
         if (mb_strpos($order, '-') === 0) {
             $direction = 'DESC';
             $order = mb_substr($order, 1);
-        } elseif (mb_strpos($order, ' DESC') !== false) {
+        } elseif (str_contains($order, ' DESC')) {
             $direction = 'DESC';
             $order = str_replace(' DESC', '', $order);
         } else {
@@ -160,7 +173,7 @@ class OrderDirective
 
     protected function isMultiOrderQuery(string $order): bool
     {
-        return mb_strpos($order, ',') !== false;
+        return str_contains($order, ',');
     }
 
     protected function isActualField(QueryInterface $query, string $name): bool

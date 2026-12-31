@@ -11,6 +11,7 @@ use ComposerPackages\Versions;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted(attribute: 'extensions')]
@@ -36,7 +37,7 @@ class ExtensionsController extends AbstractController implements BackendZoneInte
         return $this->render('@bolt/pages/extensions.html.twig', $twigvars);
     }
 
-    #[Route(path: '/extensions/{name}', name: 'bolt_extensions_view', requirements: ['name' => '.+'])]
+    #[Route(path: '/extensions/{name}', name: 'bolt_extensions_view', requirements: ['name' => Requirement::CATCH_ALL])]
     public function viewExtension($name): Response
     {
         $name = str_replace('/', '\\', $name);

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Bolt\Event\Subscriber;
 
 use Bolt\Doctrine\TablePrefixTrait;
-use Bolt\Entity\Content;
 use Bolt\Log\LoggerTrait;
 use Carbon\Carbon;
 use Doctrine\DBAL\Connection;

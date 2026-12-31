@@ -74,7 +74,7 @@ class PathResolver
      */
     public function define(string $name, string $path): void
     {
-        if (mb_strpos($path, "%{$name}%") !== false) {
+        if (str_contains($path, "%{$name}%")) {
             throw new ConfigurationException('Paths cannot reference themselves.');
         }
 

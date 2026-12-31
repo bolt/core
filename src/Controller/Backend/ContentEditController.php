@@ -6,7 +6,6 @@ namespace Bolt\Controller\Backend;
 
 use Bolt\Common\Date;
 use Bolt\Common\Json;
-use Bolt\Configuration\Content\ContentType;
 use Bolt\Controller\CsrfTrait;
 use Bolt\Controller\TwigAwareController;
 use Bolt\Entity\Content;
@@ -34,7 +33,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\ORMInvalidArgumentException;
 use Exception;
 use Illuminate\Support\Collection;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Entity;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -348,7 +346,7 @@ class ContentEditController extends TwigAwareController implements BackendZoneIn
 
         if (isset($formData['taxonomy'])) {
             foreach ($formData['taxonomy'] as $fieldName => $taxonomy) {
-                if (mb_strpos((string) $fieldName, 'sortorder') !== false) {
+                if (str_contains((string) $fieldName, 'sortorder')) {
                     continue;
                 }
                 $order = 0;
@@ -539,9 +537,7 @@ class ContentEditController extends TwigAwareController implements BackendZoneIn
                 'slug' => $slug,
             ]);
 
-            if ($repoTaxonomy === null) {
-                $repoTaxonomy = $this->taxonomyRepository->factory($key, (string) $slug);
-            }
+            $repoTaxonomy ??= $this->taxonomyRepository->factory($key, (string) $slug);
 
             $repoTaxonomy->setSortorder($order);
 

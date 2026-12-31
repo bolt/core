@@ -93,35 +93,19 @@ class ContentTypesParser extends BaseParser
                 $contentType['inferred_slug'] = [Str::slug($contentType['name']), $key];
             }
         }
-        if (! isset($contentType['name'])) {
-            $contentType['name'] = Str::humanize($contentType['slug']);
-        }
-        if (! isset($contentType['singular_slug'])) {
-            $contentType['singular_slug'] = Str::slug($contentType['singular_name']);
-        }
-        if (! isset($contentType['singular_name'])) {
-            $contentType['singular_name'] = Str::humanize($contentType['singular_slug']);
-        }
-        if (! isset($contentType['show_on_dashboard'])) {
-            $contentType['show_on_dashboard'] = true;
-        }
-        if (! isset($contentType['show_in_menu'])) {
-            $contentType['show_in_menu'] = true;
-        }
+        $contentType['name'] ??= Str::humanize($contentType['slug']);
+        $contentType['singular_slug'] ??= Str::slug($contentType['singular_name']);
+        $contentType['singular_name'] ??= Str::humanize($contentType['singular_slug']);
+        $contentType['show_on_dashboard'] ??= true;
+        $contentType['show_in_menu'] ??= true;
         if (! isset($contentType['default_status']) || ! in_array($contentType['default_status'], Statuses::all(), true)) {
             $contentType['default_status'] = Statuses::PUBLISHED;
         }
-        if (! isset($contentType['viewless'])) {
-            $contentType['viewless'] = false;
-        }
+        $contentType['viewless'] ??= false;
 
-        if (! isset($contentType['viewless_listing'])) {
-            $contentType['viewless_listing'] = $contentType['viewless'];
-        }
+        $contentType['viewless_listing'] ??= $contentType['viewless'];
 
-        if (! isset($contentType['searchable'])) {
-            $contentType['searchable'] = ! $contentType['viewless'];
-        }
+        $contentType['searchable'] ??= ! $contentType['viewless'];
 
         // When Viewless it makes makes no sense to have it searchable
         if ($contentType['viewless']) {
@@ -139,21 +123,11 @@ class ContentTypesParser extends BaseParser
             $contentType['icon_many'] = str_replace('fa:', 'fa-', $contentType['icon_many']);
         }
 
-        if (! isset($contentType['allow_numeric_slugs'])) {
-            $contentType['allow_numeric_slugs'] = false;
-        }
-        if (! isset($contentType['singleton'])) {
-            $contentType['singleton'] = false;
-        }
-        if (! isset($contentType['record_template'])) {
-            $contentType['record_template'] = $contentType['singular_slug'] . '.twig';
-        }
-        if (! isset($contentType['listing_template'])) {
-            $contentType['listing_template'] = $contentType['slug'] . '.twig';
-        }
-        if (! isset($contentType['record_route'])) {
-            $contentType['record_route'] = isset($contentType['locales']) ? 'record_locale' : 'record';
-        }
+        $contentType['allow_numeric_slugs'] ??= false;
+        $contentType['singleton'] ??= false;
+        $contentType['record_template'] ??= $contentType['singular_slug'] . '.twig';
+        $contentType['listing_template'] ??= $contentType['slug'] . '.twig';
+        $contentType['record_route'] ??= isset($contentType['locales']) ? 'record_locale' : 'record';
 
         if ($contentType['singleton']) {
             $contentType['listing_records'] = 1;
@@ -197,9 +171,7 @@ class ContentTypesParser extends BaseParser
             $contentType['title_format'] = '{' . implode('} {', $fields) . '}';
         }
 
-        if (! isset($contentType['list_format'])) {
-            $contentType['list_format'] = '[{contenttype} Nº {id} - {status}] {title}';
-        }
+        $contentType['list_format'] ??= '[{contenttype} Nº {id} - {status}] {title}';
 
         // Make sure taxonomy is an array.
         if (isset($contentType['taxonomy'])) {
@@ -245,12 +217,10 @@ class ContentTypesParser extends BaseParser
 
         // Even if there's no `slug` defined, we still want to have one. We mark
         // it as 'hidden', so we don't show it when editing the Content
-        if (! isset($fields['slug'])) {
-            $fields['slug'] = [
-                'type' => 'slug',
-                'hidden' => true,
-            ];
-        }
+        $fields['slug'] ??= [
+            'type' => 'slug',
+            'hidden' => true,
+        ];
 
         foreach ($fields as $key => $field) {
             $this->parseField($key, $field, $acceptFileTypes, $currentGroup);

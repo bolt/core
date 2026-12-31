@@ -109,7 +109,7 @@ class SelectField extends Field implements FieldInterface, RawPersistable, Itera
     {
         $values = $this->getOptions();
 
-        if (is_string($values) && mb_strpos($values, '/') !== false) {
+        if (is_string($values) && str_contains($values, '/')) {
             return current(explode('/', $values));
         }
 
@@ -120,7 +120,7 @@ class SelectField extends Field implements FieldInterface, RawPersistable, Itera
     {
         $values = $this->getDefinition()->get('values');
 
-        if (is_string($values) && mb_strpos($values, '/') !== false) {
+        if (is_string($values) && str_contains($values, '/')) {
             return true;
         }
 

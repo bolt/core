@@ -16,6 +16,7 @@ use Symfony\Component\Filesystem\Path;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 use Throwable;
 
 class ImageController
@@ -38,7 +39,7 @@ class ImageController
     ) {
     }
 
-    #[Route(path: '/thumbs/{paramString}/{filename}', name: 'thumbnail', requirements: ['filename' => '.+'], methods: [Request::METHOD_GET])]
+    #[Route(path: '/thumbs/{paramString}/{filename}', name: 'thumbnail', requirements: ['filename' => Requirement::CATCH_ALL], methods: [Request::METHOD_GET])]
     public function thumbnail(Request $request, string $paramString, string $filename): Response
     {
         if (! $this->isImage($filename)) {
@@ -69,8 +70,19 @@ class ImageController
 
     private function getLocation(Request $request): string
     {
-        return $this->parameters['location']
-            ?? $request->query->getString('location', 'files') ?? 'files';
+        $location = $this->parameters['location']
+            ?? $request->query->getString('location', 'files');
+
+        // The location has to be one of the path names defined in the
+        // configuration (such as 'files' or 'theme'). Unknown values are
+        // resolved against the project root by the PathResolver, so an
+        // arbitrary value like '..' would point the thumbnail server at
+        // files outside of the intended locations.
+        if (! in_array($location, $this->config->getPaths()->keys()->all(), true)) {
+            $location = 'files';
+        }
+
+        return $location;
     }
 
     private function getPath(Request $request, ?string $path = null, bool $absolute = true, $additional = null): string

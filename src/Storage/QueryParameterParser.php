@@ -193,7 +193,7 @@ class QueryParameterParser
             return null;
         }
 
-        if (mb_strpos($value, '&&') === false && mb_strpos($value, '||') === false) {
+        if (! str_contains($value, '&&') && ! str_contains($value, '||')) {
             return null;
         }
 

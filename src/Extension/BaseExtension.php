@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace Bolt\Extension;
 
 use Bolt\Widget\WidgetInterface;
-use Bolt\Widgets;
 use Cocur\Slugify\Slugify;
 use Composer\Package\CompletePackageInterface;
 use Composer\Package\PackageInterface;
 use ComposerPackages\Packages;
 use ReflectionClass;
 use Symfony\Component\EventDispatcher\EventDispatcher;
-use Twig\Environment;
 use Twig\Loader\ChainLoader;
 use Twig\Loader\FilesystemLoader;
 
@@ -39,9 +37,7 @@ abstract class BaseExtension implements ExtensionInterface
      */
     public function getSlug(): string
     {
-        if ($this->slug === null) {
-            $this->slug = Slugify::create()->slugify($this->getName());
-        }
+        $this->slug ??= Slugify::create()->slugify($this->getName());
 
         return $this->slug;
     }

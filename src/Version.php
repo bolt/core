@@ -23,7 +23,7 @@ final class Version
      *   Stable — 3.0.0
      *   Development — 3.1.0 alpha 1
      */
-    public const VERSION = '6.1.10';
+    public const VERSION = '6.1.11';
 
     public const CODENAME = '';
 
@@ -78,7 +78,7 @@ final class Version
      */
     public static function forComposer(): string
     {
-        if (mb_strpos(static::VERSION, ' ') === false) {
+        if (! str_contains(static::VERSION, ' ')) {
             return static::VERSION;
         }
 
@@ -99,7 +99,7 @@ final class Version
 
     public static function name(): ?string
     {
-        if (mb_strpos(static::VERSION, ' ') === false) {
+        if (! str_contains(static::VERSION, ' ')) {
             return null;
         }
 

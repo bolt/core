@@ -17,7 +17,7 @@ class FlocOptOutHeader extends BaseWidget implements WidgetInterface, ResponseAw
 
     public function __invoke(array $params = []): ?string
     {
-        $this->getResponse()->headers->set('permissions-policy', 'interest-cohort=()', false);
+        $this->getResponse()->headers->set('Permissions-Policy', 'interest-cohort=()', false);
 
         return null;
     }

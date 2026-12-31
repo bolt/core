@@ -106,7 +106,7 @@ class ImagelistField extends Field implements FieldInterface, ListFieldInterface
      * Returns the value, where the contained Image fields are seperately
      * casted to arrays, including the "extras"
      */
-    public function getJsonValue()
+    public function getJsonValue(): string|false
     {
         if ($this->isNew()) {
             $values = $this->getDefaultValue();

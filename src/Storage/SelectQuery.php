@@ -14,7 +14,6 @@ use Doctrine\ORM\Query\Expr\Andx;
 use Doctrine\ORM\Query\Expr\Base;
 use Doctrine\ORM\Query\Expr\Comparison;
 use Doctrine\ORM\Query\Expr\Orx;
-use Doctrine\ORM\Query\Expr\Select;
 use Doctrine\ORM\Query\ParameterTypeInferer;
 use Doctrine\ORM\QueryBuilder;
 use Exception;
@@ -603,7 +602,7 @@ class SelectQuery implements QueryInterface
 
         $newLeftExpression = $this->getRegularFieldLeftExpression($valueAlias, $filter);
 
-        if (mb_strpos($newLeftExpression, 'IS NOT NULL') !== false) {
+        if (str_contains($newLeftExpression, 'IS NOT NULL')) {
             // Replace key like `:slug`, with `:slug_1`
             $res = str_replace($fieldPlaceholder, ':' . key($parameters), $newLeftExpression);
 
@@ -656,7 +655,7 @@ class SelectQuery implements QueryInterface
                 $parameters[$parameter] ?? null
             );
 
-            $parts[] = mb_strpos($leftExpression, 'IS NOT NULL') !== false
+            $parts[] = str_contains($leftExpression, 'IS NOT NULL')
                 ? str_replace($fieldPlaceholder, $parameterPlaceholder, $leftExpression)
                 : $leftExpression . ' ' . $operator . ' ' . $parameterPlaceholder;
         }

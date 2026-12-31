@@ -105,11 +105,15 @@ class UserRepository extends ServiceEntityRepository
     {
         if ($order && mb_strpos($order, '-') === 0) {
             $direction = 'DESC';
-            $order = sprintf('%s.%s', $alias, mb_substr($order, 1));
+            $order = mb_substr($order, 1);
         } else {
             $direction = 'ASC';
-            $order = sprintf('%s.%s', $alias, $order);
         }
-        return new OrderBy($order, $direction);
+
+        if (! in_array($order, ['id', 'displayName', 'username', 'roles', 'lastseenAt', 'lastIp'])) {
+            $order = 'id';
+        }
+
+        return new OrderBy(sprintf('%s.%s', $alias, $order), $direction);
     }
 }

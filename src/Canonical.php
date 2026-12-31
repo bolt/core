@@ -45,9 +45,7 @@ class Canonical
     public function setRequest(?Request $request = null): void
     {
         // Default to current request (if any).
-        if ($request === null) {
-            $request = $this->requestStack->getCurrentRequest() ?? Request::createFromGlobals();
-        }
+        $request ??= $this->requestStack->getCurrentRequest() ?? Request::createFromGlobals();
 
         $this->request = $request;
 

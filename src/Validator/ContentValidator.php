@@ -162,9 +162,7 @@ class ContentValidator implements ContentValidatorInterface
             if ($typeName === null) {
                 continue;
             }
-            if (! isset($result[$typeName])) {
-                $result[$typeName] = [];
-            }
+            $result[$typeName] ??= [];
             $result[$typeName][] = $to->getId();
         }
 

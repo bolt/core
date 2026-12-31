@@ -24,19 +24,13 @@ class GeneralParser extends BaseParser
         $tempconfiglocal = $this->parseConfigYaml($this->getFilenameLocalOverrides(), true);
         $general = Arr::replaceRecursive($defaultconfig, Arr::replaceRecursive($tempconfig, $tempconfiglocal));
 
-        if (! isset($general['date_format'])) {
-            $general['date_format'] = 'F j, Y H:i';
-        }
+        $general['date_format'] ??= 'F j, Y H:i';
 
-        if (! isset($general['timezone'])) {
-            $general['timezone'] = 'UTC';
-        }
+        $general['timezone'] ??= 'UTC';
 
-        if (! isset($general['curl_options'])) {
-            $general['curl_options'] = [
-                'verify_peer' => true,
-            ];
-        }
+        $general['curl_options'] ??= [
+            'verify_peer' => true,
+        ];
 
         if (! isset($general['query_search'])) {
             $general['query_search'] = [
