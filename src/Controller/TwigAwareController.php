@@ -115,7 +115,13 @@ class TwigAwareController extends AbstractController
 
         // If the locale is the wrong locale
         if (! $this->validLocaleForContentType($request, $recordDefinition)) {
-            return $this->redirectToDefaultLocale($request);
+            $redirect = $this->redirectToDefaultLocale($request);
+
+            if ($redirect instanceof Response) {
+                return $redirect;
+            }
+
+            $request->setLocale($this->defaultLocale);
         }
 
         $singularSlug = $record->getContentTypeSingularSlug();
@@ -147,6 +153,12 @@ class TwigAwareController extends AbstractController
 
     protected function redirectToDefaultLocale(Request $request): ?Response
     {
+        // On an error page there is no route to redirect to
+        $route = $request->attributes->get('_route');
+        if (! $route) {
+            return null;
+        }
+
         $request->getSession()->set('_locale', $this->defaultLocale);
 
         $params = $request->attributes->get('_route_params');
@@ -155,7 +167,7 @@ class TwigAwareController extends AbstractController
             $params['_locale'] = $this->defaultLocale;
         }
 
-        return $this->redirectToRoute($request->get('_route'), $params);
+        return $this->redirectToRoute($route, $params);
     }
 
     private function setTwigLoader(): void
