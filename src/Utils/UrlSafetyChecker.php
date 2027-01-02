@@ -17,7 +17,7 @@ class UrlSafetyChecker
     /**
      * @var string[]
      */
-    private const ALLOWED_SCHEMES = ['http', 'https'];
+    private const array ALLOWED_SCHEMES = ['http', 'https'];
 
     /**
      * @throws RuntimeException when the URL is not safe to fetch

@@ -23,9 +23,9 @@ final class Version
      *   Stable — 3.0.0
      *   Development — 3.1.0 alpha 1
      */
-    public const VERSION = '6.1.11';
+    public const string VERSION = '6.1.11';
 
-    public const CODENAME = '';
+    public const string CODENAME = '';
 
     /**
      * Whether this release is a stable one.

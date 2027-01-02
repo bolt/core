@@ -28,7 +28,7 @@ class FilemanagerController extends TwigAwareController implements BackendZoneIn
 {
     use CsrfTrait;
 
-    private const PAGESIZE = 60;
+    private const int PAGESIZE = 60;
 
     public function __construct(
         private FileLocations $fileLocations,
