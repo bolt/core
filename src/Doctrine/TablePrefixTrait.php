@@ -16,20 +16,19 @@ use InvalidArgumentException;
 trait TablePrefixTrait
 {
     /** @var string[] */
-    private $tablePrefixes = [];
+    private array $tablePrefixes = [];
 
-    /** @var ManagerRegistry */
-    private $registry;
+    private ManagerRegistry $registry;
 
-    protected function setTablePrefix(ObjectManager $manager, string $prefix)
+    protected function setTablePrefix(ObjectManager $manager, string $prefix): static
     {
-        $key = spl_object_hash($manager);
+        $key = spl_object_id($manager);
         $this->tablePrefixes[$key] = empty($prefix) ? '' : Str::ensureEndsWith($prefix, '_');
 
         return $this;
     }
 
-    protected function setTablePrefixes($tablePrefixes, ManagerRegistry $managerRegistry)
+    protected function setTablePrefixes($tablePrefixes, ManagerRegistry $managerRegistry): static
     {
         $prefixes = (array) $tablePrefixes;
         $this->registry = $managerRegistry;
@@ -48,7 +47,7 @@ trait TablePrefixTrait
 
     protected function getTablePrefix(ObjectManager $manager): string
     {
-        $key = spl_object_hash($manager);
+        $key = spl_object_id($manager);
 
         return $this->tablePrefixes[$key] ?? '';
     }

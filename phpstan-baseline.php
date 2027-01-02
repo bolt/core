@@ -482,12 +482,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Command/AddUserCommand.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/src/Command/CopyThemesCommand.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Command\\\\CopyThemesCommand\\:\\:getThemes\\(\\) return type has no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
@@ -1688,18 +1682,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/src/Doctrine/TablePrefix.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Doctrine\\\\TablePrefix\\:\\:setTablePrefix\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Doctrine/TablePrefix.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Doctrine\\\\TablePrefix\\:\\:setTablePrefixes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Doctrine/TablePrefix.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Doctrine\\\\TablePrefix\\:\\:setTablePrefixes\\(\\) has parameter \\$tablePrefixes with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
 	'count' => 1,
@@ -2608,18 +2590,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Bolt\\\\Event\\\\Subscriber\\\\TimedPublishSubscriber\\:\\:__construct\\(\\) has parameter \\$tablePrefix with no type specified\\.$#',
 	'identifier' => 'missingType.parameter',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Event/Subscriber/TimedPublishSubscriber.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Event\\\\Subscriber\\\\TimedPublishSubscriber\\:\\:setTablePrefix\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/src/Event/Subscriber/TimedPublishSubscriber.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Bolt\\\\Event\\\\Subscriber\\\\TimedPublishSubscriber\\:\\:setTablePrefixes\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/src/Event/Subscriber/TimedPublishSubscriber.php',
 ];
