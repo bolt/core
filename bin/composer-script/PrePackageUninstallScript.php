@@ -14,8 +14,8 @@ class PrePackageUninstallScript extends Script
     {
         $extension = self::getExtensionToRemove($event->getOperation());
 
-        // Only an extension has services and routes files, and only its own may go: the other
-        // extensions' files are needed to boot Bolt, and nothing would put them back.
+        // Without an entrypoint, `--remove-services` would remove the files of all extensions: those
+        // are needed to boot Bolt, and nothing would put them back.
         if ($extension === null) {
             return;
         }
@@ -26,7 +26,8 @@ class PrePackageUninstallScript extends Script
     }
 
     /**
-     * The entrypoint of the Bolt extension the operation uninstalls, or null when it uninstalls something else.
+     * The entrypoint of the package the operation uninstalls, or null when there is none. Whether it
+     * belongs to a Bolt extension is for `extensions:configure` to check, against the ExtensionRegistry.
      */
     public static function getExtensionToRemove(OperationInterface $operation): ?string
     {
@@ -34,9 +35,8 @@ class PrePackageUninstallScript extends Script
             return null;
         }
 
-        $package = $operation->getPackage();
-        $entrypoint = $package->getExtra()['entrypoint'] ?? null;
+        $entrypoint = $operation->getPackage()->getExtra()['entrypoint'] ?? null;
 
-        return $package->getType() === 'bolt-extension' && is_string($entrypoint) ? $entrypoint : null;
+        return is_string($entrypoint) ? $entrypoint : null;
     }
 }
