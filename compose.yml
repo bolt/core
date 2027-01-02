@@ -4,7 +4,7 @@ services:
       context: docker/php
       dockerfile: Dockerfile
       cache_from:
-        - php:8.2-fpm
+        - php:8.3-fpm
     env_file:
       - .env
     depends_on:

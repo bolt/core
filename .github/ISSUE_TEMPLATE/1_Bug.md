@@ -19,14 +19,14 @@ See: https://github.com/bolt/bolt/blob/main/.github/CONTRIBUTING.md
 Details
 -------
 
-| Question                                              | Answer                                                  
-|-------------------------------------------------------|---------------------------------------------------------
-| Relevant Bolt Version                                 | legacy / 5.1 / 5.2 / main
-| Install type                                          | Zip or tar install / Composer install / GitHub checkout 
-| <abbr title="Backwards Compatibility">BC</abbr> Break | yes/no                                                  
-| PHP version                                           | 8.2 / 8.3 / 8.4 / 8.5                                         
-| Web server                                            | Apache / Nginx / Built-in, version [ version ]          
-| For UX/UI issues                                      | Browser name and version                                
+| Question                                              | Answer                                                  |
+|-------------------------------------------------------|---------------------------------------------------------|
+| Relevant Bolt Version                                 | legacy / 6.1 / 6.2                                      |
+| Install type                                          | Zip or tar install / Composer install / GitHub checkout |
+| <abbr title="Backwards Compatibility">BC</abbr> Break | yes/no                                                  |
+| PHP version                                           | 8.3 / 8.4 / 8.5 / 8.6                                   |
+| Web server                                            | Apache / Nginx / Built-in, version [ version ]          |
+| For UX/UI issues                                      | Browser name and version                                |
 
 Reproduction
 ------------
