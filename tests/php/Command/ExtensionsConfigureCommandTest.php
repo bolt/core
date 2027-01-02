@@ -8,6 +8,7 @@ use Bolt\Command\ExtensionsConfigureCommand;
 use Bolt\Extension\ExtensionRegistry;
 use Bolt\Tests\Command\Fixtures\FirstExtension;
 use Bolt\Tests\Command\Fixtures\SecondExtension;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
@@ -37,8 +38,9 @@ class ExtensionsConfigureCommandTest extends TestCase
 
     public function testRemoveServicesOfOneExtensionKeepsTheOtherExtensions(): void
     {
-        $this->execute(['--remove-services' => FirstExtension::class]);
+        $display = $this->execute(['--remove-services' => FirstExtension::class]);
 
+        $this->assertStringNotContainsString('WARNING', $display);
         $this->assertFileDoesNotExist($this->file('packages', 'first'));
         $this->assertFileDoesNotExist($this->file('routes', 'first'));
         $this->assertFileExists($this->file('packages', 'second'));
@@ -47,18 +49,52 @@ class ExtensionsConfigureCommandTest extends TestCase
 
     public function testRemoveServicesWithoutAnExtensionRemovesThemAll(): void
     {
-        $this->execute(['--remove-services' => null]);
+        $display = $this->execute(['--remove-services' => null]);
 
+        $this->assertStringNotContainsString('WARNING', $display);
         foreach (['first', 'second'] as $name) {
             $this->assertFileDoesNotExist($this->file('packages', $name));
             $this->assertFileDoesNotExist($this->file('routes', $name));
         }
     }
 
+    public function testRemoveServicesAcceptsALeadingBackslash(): void
+    {
+        $display = $this->execute(['--remove-services' => '\\' . FirstExtension::class]);
+
+        $this->assertStringNotContainsString('WARNING', $display);
+        $this->assertFileDoesNotExist($this->file('packages', 'first'));
+        $this->assertFileDoesNotExist($this->file('routes', 'first'));
+        $this->assertFileExists($this->file('packages', 'second'));
+        $this->assertFileExists($this->file('routes', 'second'));
+    }
+
+    #[DataProvider('unknownExtensions')]
+    public function testRemoveServicesOfAnUnknownExtensionWarnsAndKeepsAllFiles(string $entrypoint): void
+    {
+        $display = $this->execute(['--remove-services' => $entrypoint]);
+
+        $this->assertStringContainsString('[WARNING] No extension with entrypoint "' . $entrypoint . '"', $display);
+        foreach (['first', 'second'] as $name) {
+            $this->assertFileExists($this->file('packages', $name));
+            $this->assertFileExists($this->file('routes', $name));
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function unknownExtensions(): iterable
+    {
+        yield 'unregistered class' => ['Acme\\Unknown'];
+        yield 'only part of a registered class' => ['FirstExtension'];
+        yield 'empty value' => [''];
+    }
+
     /**
      * @param array<string, mixed> $input
      */
-    private function execute(array $input): void
+    private function execute(array $input): string
     {
         $registry = new class() extends ExtensionRegistry {
             public function __construct()
@@ -72,6 +108,8 @@ class ExtensionsConfigureCommandTest extends TestCase
 
         $tester = new CommandTester(new ExtensionsConfigureCommand($registry, $this->projectDir));
         $this->assertSame(0, $tester->execute($input));
+
+        return $tester->getDisplay();
     }
 
     private function file(string $folder, string $name): string

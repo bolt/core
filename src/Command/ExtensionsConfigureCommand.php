@@ -14,6 +14,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Filesystem\Path;
 
 #[AsCommand(name: 'extensions:configure', description: 'Copy the config/config.yaml, config/services.yaml and config/routes.yaml files from extensions.')]
@@ -41,6 +42,10 @@ class ExtensionsConfigureCommand extends Command
         if ($removeServices !== false) {
             if (is_string($removeServices)) {
                 $extensions = array_filter($extensions, fn (ExtensionInterface $extension): bool => $extension::class === mb_ltrim($removeServices, '\\'));
+
+                if ($extensions === []) {
+                    (new SymfonyStyle($input, $output))->warning(sprintf('No extension with entrypoint "%s" is registered, so no services and routes files were removed.', $removeServices));
+                }
             }
 
             $this->deleteExtensionRoutesAndServices($extensions);
