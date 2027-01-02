@@ -16,7 +16,6 @@ This release includes security-related fixes. Our thanks to @dendlRia, @mondmdd 
 adityasunny06help-coder for identifying the issues and disclosing it to us responsibly! 👏🙏
 
 This release also includes some (translation) bugfixes.
->>>>>>> 6.1
 
 ## 6.1.10
 
@@ -29,7 +28,6 @@ A small bugfix release, combined with some dependency updates.
 Released: 2026-10-09
 
 This release includes security-related fixes (dependencies only).
->>>>>>> 6.1
 
 ## 6.1.8
 
