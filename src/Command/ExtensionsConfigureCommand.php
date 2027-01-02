@@ -43,8 +43,10 @@ class ExtensionsConfigureCommand extends Command
             if (is_string($removeServices)) {
                 $extensions = array_filter($extensions, fn (ExtensionInterface $extension): bool => $extension::class === mb_ltrim($removeServices, '\\'));
 
-                if ($extensions === []) {
+                if (empty($extensions)) {
                     (new SymfonyStyle($input, $output))->warning(sprintf('No extension with entrypoint "%s" is registered, so no services and routes files were removed.', $removeServices));
+
+                    return Command::SUCCESS;
                 }
             }
 
