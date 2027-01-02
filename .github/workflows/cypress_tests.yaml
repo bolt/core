@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BOLT_CANONICAL: https://example.org
-      PHP_VERSION: 8.2
+      PHP_VERSION: 8.3
       APP_DEBUG: 0
       APP_ENV: prod
     steps:

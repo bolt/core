@@ -23,7 +23,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class BackendMenuBuilder implements BackendMenuBuilderInterface
 {
-    public const MAX_LATEST_RECORDS = 5;
+    public const int MAX_LATEST_RECORDS = 5;
 
     public function __construct(
         private FactoryInterface $menuFactory,

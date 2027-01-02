@@ -15,8 +15,8 @@ use Symfony\Component\HttpClient\HttpClient;
 
 class ImageFetchFixtures extends BaseFixture implements FixtureGroupInterface
 {
-    private const URL = 'https://placeholder.boltcms.io/getfiles';
-    private const MAX_AMOUNT = 50;
+    private const string URL = 'https://placeholder.boltcms.io/getfiles';
+    private const int MAX_AMOUNT = 50;
 
     /** @var array */
     private $curlOptions;

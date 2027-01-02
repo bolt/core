@@ -51,7 +51,7 @@ jobs:
         run: npm ci --prefer-offline --no-audit --cache /tmp/npm-cache
 
       - name: Update PHP version
-        run: sed -i -e "/public const VERSION = / s/'.*/'${{ inputs.version }}';/" src/Version.php
+        run: sed -i -e "/public const string VERSION = / s/'.*/'${{ inputs.version }}';/" src/Version.php
 
       - name: Update JS version
         run: npm version ${{ inputs.version }} --no-git-tag-version

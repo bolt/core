@@ -20,10 +20,7 @@ use ReflectionClass;
  */
 final readonly class TranslatableListener
 {
-    /**
-     * @var string
-     */
-    public const LOCALE = 'locale';
+    public const string LOCALE = 'locale';
 
     private int $translatableFetchMode;
     private int $translationFetchMode;

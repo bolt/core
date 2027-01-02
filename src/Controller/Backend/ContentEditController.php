@@ -29,6 +29,7 @@ use Bolt\Utils\ContentHelper;
 use Bolt\Utils\TranslationsManager;
 use Bolt\Validator\ContentValidatorInterface;
 use Carbon\Carbon;
+use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\ORMInvalidArgumentException;
 use Exception;
@@ -164,6 +165,9 @@ class ContentEditController extends TwigAwareController implements BackendZoneIn
                 return $this->renderEditor($request, $content, $constraintViolations);
             }
         }
+
+        // Always update modified date when saving, as doctrine doesn't do it automatically when nothing has been changed
+        $content->setModifiedAt(new DateTime());
 
         $event = new ContentEvent($content);
         $this->dispatcher->dispatch($event, ContentEvent::PRE_SAVE);

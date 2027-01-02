@@ -20,7 +20,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted(attribute: 'user:list')]
 class UserController extends TwigAwareController implements BackendZoneInterface
 {
-    private const PAGESIZE = 20;
+    private const int PAGESIZE = 20;
 
     public function __construct(
         private readonly UserRepository $users

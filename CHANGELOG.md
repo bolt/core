@@ -5,6 +5,7 @@ Changelog
 
 Released: Not yet released
 
+- PHP 8.2 support has been dropped. Bolt now requires PHP 8.3 or higher, in line with the officially supported PHP versions.
 - Bolt now allows the use of doctrine/doctrine-bundle ^3.2. Make sure to check your own implementation when upgrading!
 - The default query limit can now be configured. Thanks @Vondry! (https://github.com/bolt/core/pull/3727)
 

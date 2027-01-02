@@ -102,7 +102,7 @@ class CopyThemesCommand extends Command
         $theme = $input->hasArgument('theme') ? $input->getArgument('theme') : null;
 
         if ($theme) {
-            $themes = $themes->filter(fn ($package): bool => mb_split('/', (string) $package->getName())[1] === $theme);
+            $themes = $themes->filter(fn ($package): bool => explode('/', $package->getName())[1] === $theme);
         }
 
         return $themes->toArray();
@@ -162,7 +162,7 @@ class CopyThemesCommand extends Command
             }
 
             $source = $this->projectDir . '/vendor/' . $theme->getName();
-            $target = $publicDir . '/theme/' . mb_split('/', $theme->getName())[1];
+            $target = $publicDir . '/theme/' . explode('/', $theme->getName())[1];
             $dirs[$source] = $target;
         }
 
