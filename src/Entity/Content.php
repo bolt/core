@@ -26,6 +26,7 @@ use Bolt\Repository\FieldRepository;
 use Bolt\Twig\ContentExtension;
 use Bolt\Utils\Excerpt;
 use DateTime;
+use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -91,20 +92,20 @@ class Content implements Stringable
     private ?string $status;
 
     #[Groups(['get_content', 'api_write'])]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?DateTime $createdAt;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
+    private ?DateTimeImmutable $createdAt;
 
     #[Groups(['get_content', 'api_write'])]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTime $modifiedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $modifiedAt = null;
 
     #[Groups(['get_content', 'api_write'])]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTime $publishedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $publishedAt = null;
 
     #[Groups(['get_content', 'api_write'])]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?DateTime $depublishedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?DateTimeImmutable $depublishedAt = null;
 
     #[ORM\Column(type: Types::STRING, length: 191, nullable: true)]
     private ?string $title = null;
@@ -675,7 +676,7 @@ class Content implements Stringable
      * timezone slapped onto it. This method converts it back to UTC, and
      * then re-applies the current local timezone to it.
      */
-    private function convertToLocalFromDatabase(?DateTime $dateTime): ?DateTime
+    private function convertToLocalFromDatabase(?DateTimeImmutable $dateTime): ?DateTime
     {
         if (! $dateTime) {
             return null;
@@ -691,7 +692,7 @@ class Content implements Stringable
      * Dates/timestamps must be stored in UTC in the database. This method converts
      * the local date to UTC.
      */
-    private function convertToUTCFromLocal(?DateTime $dateTime): ?DateTime
+    private function convertToUTCFromLocal(?DateTime $dateTime): ?DateTimeImmutable
     {
         if ($dateTime instanceof DateTime && $dateTime->getTimezone()->getName() !== 'UTC') {
             $utc = new DateTimeZone('UTC');
@@ -703,7 +704,7 @@ class Content implements Stringable
             $dateTime = null;
         }
 
-        return $dateTime;
+        return $dateTime instanceof DateTime ? DateTimeImmutable::createFromMutable($dateTime) : null;
     }
 
     /**
